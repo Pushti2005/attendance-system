@@ -1,0 +1,10 @@
+<h2>➕ Add Student</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Student</button>
+</form>
+
+<br>
+<a href="/">Back</a>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Chart</title>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h2>📊 Student Attendance Chart</h2>
+
+<canvas id="attendanceChart" width="400" height="200"></canvas>
+
+<script>
+    const ctx = document.getElementById('attendanceChart');
+
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ labels|safe }},
+            datasets: [{
+                label: 'Attendance Percentage (%)',
+                data: {{ data|safe }},
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+</script>
+
+<br><br>
+<a href="/">⬅ Back to Home</a>
+
+</body>
+</html>
